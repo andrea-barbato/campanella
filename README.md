@@ -1,6 +1,6 @@
 # campanella
 
-Orologio digitale con la campanella della scuola, fatto alle superiori nel 2015. Nello schema Proteus
+Orologio digitale con la campanella della scuola, fatto alle superiori nel 2013. Nello schema Proteus
 `Orologio Digitale.DSN` una rete di integrati logici conta le ore e le mostra su display a 7 segmenti; un
 PIC18F458 legge l'ora dalle uscite dei decoder e, a ogni cambio d'ora fra le 8 e le 14, suona la campanella,
 scrive sul display LCD 4x20 quale ora di lezione comincia e manda l'ora sulla seriale RS232. Il programma è in
@@ -31,7 +31,7 @@ Ogni volta che l'ora cambia (e una volta all'accensione) il PIC:
 | 13 | `Sesta  Ora` | |
 | 14 | cancellata | `Uscita!` |
 
-La libreria `na_RS232VTf.c` raccoglie in un buffer i caratteri che arrivano dalla seriale (interrupt RDA) e ha
+La libreria `na_RS232VTf.c` raccoglie in una coda i caratteri che arrivano dalla seriale (interrupt RDA) e ha
 `dataRx()`, che legge un numero terminato da Invio. Nel programma la usava solo una "sveglia", oggi commentata:
 con RB7 alto avrebbe letto un'ora dalla seriale e suonato la campanella quando l'ora corrente era quella. Così
 com'è, la seriale serve solo a trasmettere.
@@ -85,18 +85,17 @@ Chi ha CCS può partire dal driver LCD del compilatore e adattarlo al display 4x
 | `Campanella2.hex` | il firmware compilato |
 | `Orologio Digitale.DSN`, `Orologio Digitale.PWI` | lo schema per la simulazione in Proteus |
 | `na_RS232VTf.c` | ricezione seriale con buffer circolare; legge numeri con la virgola (`atof`) ed è quella usata |
-| `na_RS232VT.c` | la stessa libreria per numeri interi (`atoi`); il programma non la include |
 | `.github/workflows/segreti.yml` | controllo automatico (gitleaks) che nel repository non finiscano segreti |
 
 ## Autori
 
 - **Andrea Barbato**: il programma (`Campanella2.c` non ha un'intestazione con l'autore).
-- **Nicola Amoroso**: la libreria seriale `na_RS232VT.c` / `na_RS232VTf.c`, rielaborazione del buffer
-  circolare dell'esempio CCS `ex_Sisr.c`.
+- **Nicola Amoroso**: la libreria seriale `na_RS232VTf.c`. La sua coda di ricezione è stata riscritta nel
+  2026: quella del 2012 riprendeva l'esempio `ex_Sisr.c` del compilatore CCS, che non si può ridistribuire.
 
 ## Storia
 
-Il progetto è del 2015. La libreria seriale di Nicola Amoroso è più vecchia: la sua intestazione porta il 2012.
+Il progetto è del 2013: il `.hex` è stato compilato il 17 maggio 2013. La libreria seriale di Nicola Amoroso è più vecchia: la sua intestazione porta il 2012.
 Nel 2026 il progetto è arrivato su GitHub così com'era.
 
 ## Licenza
