@@ -71,10 +71,10 @@ la ridistribuzione:
 |---|---|---|
 | `18F458.h` | header del PIC | installazione di CCS, cartella `Devices` |
 | `string.h`, `stdlib.h` | librerie standard di CCS | installazione di CCS, cartella `Drivers` |
-| `na_lcd4x20D2Free.c` | driver del display LCD 4x20, derivato da quello di CCS | non incluso |
 
-Chi ha CCS può partire dal driver LCD del compilatore e adattarlo al display 4x20: il codice usa `lcd_init()`,
-`lcd_putc()` e `lcd_gotoxy()`.
+Il driver del display LCD 4x20 invece c'è: `na_lcd4x20D2Free.c` è stato riscritto da zero nel 2026, con le stesse
+funzioni (`lcd_init()`, `lcd_putc()`, `lcd_gotoxy()`) e gli stessi collegamenti. "D2Free" vuol dire che R/W del
+display va a massa e il pin RD2 resta libero.
 
 ## File
 
@@ -84,6 +84,7 @@ Chi ha CCS può partire dal driver LCD del compilatore e adattarlo al display 4x
 | `Campanella2.h` | PIC, fuse, clock e seriale |
 | `Campanella2.hex` | il firmware compilato |
 | `Orologio Digitale.DSN`, `Orologio Digitale.PWI` | lo schema per la simulazione in Proteus |
+| `na_lcd4x20D2Free.c` | display LCD 4x20 su porta D (E su RD0, RS su RD1, dati su RD4-RD7, R/W a massa) |
 | `na_RS232VTf.c` | ricezione seriale con buffer circolare; legge numeri con la virgola (`atof`) ed è quella usata |
 | `.github/workflows/segreti.yml` | controllo automatico (gitleaks) che nel repository non finiscano segreti |
 
@@ -92,11 +93,14 @@ Chi ha CCS può partire dal driver LCD del compilatore e adattarlo al display 4x
 - **Andrea Barbato**: il programma (`Campanella2.c` non ha un'intestazione con l'autore).
 - **Nicola Amoroso**: la libreria seriale `na_RS232VTf.c`. La sua coda di ricezione è stata riscritta nel
   2026: quella del 2012 riprendeva l'esempio `ex_Sisr.c` del compilatore CCS, che non si può ridistribuire.
+  Per lo stesso motivo nel 2026 è stato riscritto da zero il driver del display `na_lcd4x20D2Free.c`, che
+  all'epoca era il driver LCD d'esempio di CCS adattato al display 4x20.
 
 ## Storia
 
 Il progetto è del 2013: il `.hex` è stato compilato il 17 maggio 2013. La libreria seriale di Nicola Amoroso è più vecchia: la sua intestazione porta il 2012.
-Nel 2026 il progetto è arrivato su GitHub così com'era.
+Nel 2026 il progetto è arrivato su GitHub così com'era, tranne la coda di ricezione seriale e il driver del
+display, riscritti da zero perché derivati da esempi di CCS.
 
 ## Licenza
 
