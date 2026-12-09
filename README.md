@@ -1,5 +1,7 @@
 # campanella
 
+Italiano · [English](README.en.md)
+
 Orologio digitale con la campanella della scuola, fatto alle superiori nel 2013. Nello schema Proteus
 `Orologio Digitale.DSN` una rete di integrati logici conta le ore e le mostra su display a 7 segmenti; un
 PIC18F458 legge l'ora dalle uscite dei decoder e, a ogni cambio d'ora fra le 8 e le 14, suona la campanella,
